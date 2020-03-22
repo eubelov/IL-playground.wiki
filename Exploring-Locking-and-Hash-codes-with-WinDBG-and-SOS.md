@@ -178,7 +178,7 @@ We set a breakpoint after `GetHashCode()` method was called for the first time.
 In the console, we see that the object's hash code is equal to **46104728**.
 We'll need the binary and hex representation of this value so let's convert it
 
-```cmd
+```powershell
 .formats 0n46104728
 Evaluate expression:
   Hex:     02bf8098
@@ -197,7 +197,7 @@ Address        MT              Size
 
 The first 8 bytes aren't zero and have a value, let's find out what it is but first convert the value into binary representation
 
-```
+```powershell
 .formats 0ebf8098
 Evaluate expression:
   Hex:     0ebf8098
@@ -218,7 +218,7 @@ It's time to move on to the most interesting part. What happens when we call the
 
  Let's set a breakpoint on line 19 inside the `lock` and dump `OH` and `MT` again
 
-```cmd
+```powershell
 0:000> !bpmd Program.cs:19
 0:000> g
 0:000> dd 02852440-4 L2
@@ -228,7 +228,7 @@ Evaluate expression:
 Binary:  00001000 00000000 00000000 00000001
 ```
 
-Interesting, the hash code is gone and new flags have been set. As we already remember, last bit set to 1 indicates that the object is being used for synchronization. Keeping in mind the two types of synchronization mechanisms (thin locks and sync blocks) we can find out what the other bits means. Let's check for a thin lock first
+Interesting, the hash code is gone and new flags have been set. As we already remember, last bit set to 1 indicates that the object is being used for synchronization. Keeping in mind the two types of synchronization mechanisms (thin locks and sync blocks) we can find out what the other bits mean. Let's check for a thin lock first
 
 ```powershell
 0:000>  !DumpHeap -thinlock
@@ -247,11 +247,11 @@ Total           1
 Free            0
 ```
 
-A sync block has been created. But why? The only difference with the first example is that we called `GetHashCode()` method prior to aquiring the `lock`.
+A sync block has been created. But why? The only difference with the first example is that we called `GetHashCode()` method prior to acquiring the `lock`.
 
 Now let's call the `GetHashCode()` inside the `lock` statement and examine the `OH`
 
-```cmd
+```powershell
 0:000> !bpmd Program.cs:21
 0:000> g
 0:000> dd 02852440-4 L2
