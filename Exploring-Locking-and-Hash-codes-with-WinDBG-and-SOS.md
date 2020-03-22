@@ -5,7 +5,7 @@ Today we're going to find out how `Object Header` holds auxillary information ab
 * synchronization flags
 * hash code when `GetHasCode()` method is not overridden
 
-We are going to use debug a simple `c#` application with WinDBG + SOS debugger extension
+We are going to use debug a simple `C#` application with WinDBG + SOS debugger extension
 
 ```csharp
 using System;
@@ -41,6 +41,7 @@ Let's get started.
 # Abbreviations
 
 `MT` - Method Table Pointer
+
 `OH` - Object Header
 
 # Object Layout
@@ -49,7 +50,7 @@ Every reference type in .net has the following layout on the managed heap
 
 ![Layout](https://habrastorage.org/webt/vr/p9/pz/vrp9pzrp7gclrthnistslmvxnfg.png "Reference type layout")
 
-Object Reference aka `Type Handle` is a pointer to the `MT` pointer.
+Object Reference aka `Type Handle` is a pointer to the `MT`.
 Before `MT`, with negative 4 bytes offset, there's a data structure called `Object Header`.
 
 # Synchronization
