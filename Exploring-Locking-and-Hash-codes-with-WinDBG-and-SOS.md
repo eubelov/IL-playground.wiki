@@ -62,9 +62,9 @@ Let’s start with setting a breakpoint inside the Main method on line 15, right
 0:000> g
 ```
 
-To find more about the cretaed instance, we dump the heap and trying to locate the address of the instance
+To find more about the created instance, we dump the heap and trying to locate the address of the instance
 
-```cmd
+```powershell
 0:000> !DumpHeap -type SyncClass
 Address     MT          Size
 02f62440    012c4dc8    12
@@ -74,12 +74,12 @@ Total 1 objects
 The output shows that a single instance of `SyncClass` exists in the heap.
 Address column is a pointer to the type's `MT`. Having found out the address of the `MT`, we can dump both `OH` and `MT` with the following command
 
-```cmd
+```powershell
 0:000> dd 02f62440 - 4 L2
        00000000 012c4dc8
 ```
 
-> We substracted 4 from the `MT`'s address because `OH` has a -4 bytes offset relative to `MT` address
+> We subtracted 4 from the `MT`'s address because `OH` has a -4 bytes offset relative to `MT` address
 
 * the first 8 bytes represent the `OH`
 * the second 8 bytes are a pointer to the `MT`
@@ -95,7 +95,7 @@ Now we can proceed and try using the object for synchronization, so we’re sett
 
 and dump `OH` together with `MT` again
 
-```cmd
+```powershell
 0:000> dd 02f62440 - 4 L2
        00000001 012c4dc8
 ```
@@ -115,7 +115,7 @@ which shows that no *sync blocks* were created.
 
 Now let's check for *thin locks*
 
-```cmd
+```powershell
 0:000> !DumpHeap -thinlock
 Address         MT             Size
 02fe2440        012c4dc8       12       ThinLock owner 1 (010fa288) Recursive 0
@@ -126,7 +126,7 @@ As we see, a *thin lock* was created by the CLR.
 
 Next, we leave the `lock` statement and examine `OH` once again
 
-```cmd
+```powershell
 0:000> !bpmd Program.cs:23
 0:000> g
 0:000> dd 02f62440 - 4 L2
